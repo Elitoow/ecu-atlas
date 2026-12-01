@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An interactive ECU data explorer with local CSV and JSON import.">
+  <meta name="theme-color" content="#090d12">
+  <title>ECU Atlas — PAVI Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/atlas.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brandline"><div class="logo" aria-hidden="true">A</div>PAVI LAB • ECU ATLAS</div>
+      <section class="hero">
+        <div>
+          <h1>Explore ECU data.<br><span>Keep it in your hands.</span></h1>
+          <p>An interactive automotive ECU data explorer with local dataset import, filtering and technical specification comparison.</p>
+        </div>
+        <div class="heroCard"><strong id="heroCount">16 demo profiles</strong><small id="heroMode">Synthetic demonstration data · no real products</small></div>
+      </section>
+      <div class="notice" role="note"><strong>Demonstration data:</strong> every profile and value is fictional. It does not describe a commercial ECU, vehicle fitment, price or recommendation.</div>
+    </header>
+
+    <div class="layout">
+      <aside class="filters" aria-label="Dataset and filters">
+        <div class="filterHead"><h2>Dataset &amp; filters</h2><button class="ghost" id="resetFilters" type="button">Reset</button></div>
+        <div class="filterBody">
+          <section class="group">
+            <div class="label">Active dataset</div>
+            <select id="datasetMode" aria-label="Active dataset">
+              <option value="demo">Synthetic demonstration</option>
+              <option value="imported" disabled>Imported local dataset</option>
+            </select>
+            <p class="hint" id="datasetSummary">No file selected. Imports stay in this browser tab.</p>
+            <label class="fileButton primary" for="datasetFile">Import CSV or JSON</label>
+            <input id="datasetFile" class="visuallyHidden" type="file" accept=".csv,.json,text/csv,application/json">
+            <button class="ghost fullWidth" id="restoreDemo" type="button">Restore synthetic demo</button>
+            <div id="importStatus" class="statusMessage" role="status" aria-live="polite"></div>
+          </section>
+
+          <section class="group">
+            <label class="label" for="brandSearch">Search manufacturer or ECU model</label>
+            <input class="search" id="brandSearch" type="search" placeholder="e.g. Demo Maker A">
+          </section>
+
+          <section class="group">
+            <label class="label" for="featureField">Technical field</label>
+            <select id="featureField"><option value="">Any field</option></select>
+            <label class="label spaced" for="featureState">Field knowledge</label>
+            <select id="featureState">
+              <option value="any">Any state</option>
+              <option value="present">Present</option>
+              <option value="absent">Absent</option>
+              <option value="unknown">Not documented</option>
+              <option value="documented">Documented value</option>
+            </select>
+            <label class="label spaced" for="cylinderFilter">Sequential cylinder limit</label>
+            <select id="cylinderFilter">
+              <option value="0">Any / unknown</option><option value="4">At least 4</option><option value="6">At least 6</option><option value="8">At least 8</option><option value="12">At least 12</option>
+            </select>
+          </section>
+
+          <section class="group">
+            <div class="label"><span>Maximum budget</span><span class="rangeValue" id="budgetLabel">Unavailable in demo</span></div>
+            <label class="label spaced" for="budgetCurrency">Price currency</label>
+            <select id="budgetCurrency" aria-label="Budget currency" disabled><option value="">Unavailable</option></select>
+            <input id="budget" type="range" min="0" max="20000" step="100" value="20000" disabled aria-label="Maximum imported price">
+            <label class="check spaced"><input id="excludeUnpriced" type="checkbox" disabled> Exclude rows without a price</label>
+            <p class="hint" id="currencyNotice">Budget filtering activates only for imported records that include a price. Demo profiles have none.</p>
+          </section>
+
+          <section class="group">
+            <div class="label">Knowledge states</div>
+            <p class="hint"><span class="state present">Present</span> explicit true/value · <span class="state absent">Absent</span> explicit false/zero · <span class="state unknown">Not documented</span> blank or ND.</p>
+          </section>
+        </div>
+      </aside>
+
+      <main>
+        <div class="toolbar">
+          <span class="counter" id="counter" aria-live="polite"></span>
+          <input class="search" id="textSearch" type="search" placeholder="Search any technical field…" aria-label="Search all fields">
+          <select id="sort" aria-label="Sort results">
+            <option value="brand">Manufacturer / model</option>
+            <option value="documented">Most documented</option>
+            <option value="price">Price, low to high</option>
+          </select>
+          <button class="ghost" id="exportCsv" type="button">Export visible CSV</button>
+        </div>
+        <div class="resultSummary">
+          <div class="summaryBox"><b id="visibleCount">16</b><span>visible profiles</span></div>
+          <div class="summaryBox"><b id="documentedCount">—</b><span>average documented fields</span></div>
+          <div class="summaryBox"><b id="unknownCount">—</b><span>not documented per profile</span></div>
+        </div>
+        <section class="cards" id="cards" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <strong>Scope:</strong> a local-first data workbench. The public bundle contains synthetic examples only. Imported datasets are processed in memory and are never uploaded. No vehicle application, year coverage, compatibility claim or real-world price is implied.
+    </footer>
+  </div>
+
+  <div class="compareDock" id="compareDock" aria-label="Selected ECU profiles">
+    <div class="compareItems" id="compareItems"></div>
+    <button class="primary" id="openCompare" type="button">Compare</button>
+    <button class="ghost" id="clearCompare" type="button">Clear</button>
+  </div>
+
+  <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modalBox">
+      <div class="modalHead"><h2 id="detailTitle">Profile details</h2><button class="close" data-close="detailModal" type="button">Close</button></div>
+      <div class="modalContent" id="detailContent"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modalBox">
+      <div class="modalHead"><h2 id="compareTitle">Technical comparison</h2><button class="close" data-close="compareModal" type="button">Close</button></div>
+      <div class="modalContent" id="compareContent"></div>
+    </div>
+  </div>
+
+  <script src="./assets/data-core.js"></script>
+  <script src="./data/demo-data.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

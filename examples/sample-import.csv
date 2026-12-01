@@ -1,0 +1,3 @@
+manufacturer,model,status,hall_input,can,total_inputs,notes,custom_extension
+Demo Maker Sample,Bench Profile Sample 01,synthetic demo,true,ND,6,"Fictional demonstration data only, not a commercial product.",example scalar
+Demo Maker Sample,Bench Profile Sample 02,synthetic demo,false,true,8,Fictional demonstration data only.,sample marker

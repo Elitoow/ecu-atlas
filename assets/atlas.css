@@ -1,0 +1,34 @@
+#datasetFile{width:1px;height:1px}
+.fileButton{margin-top:2px;width:100%}
+.statusMessage{line-height:1.5;max-height:140px;overflow:auto}
+.specValue{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px}
+.specValue b{font-size:11px;overflow-wrap:anywhere}
+.spaced{display:block}
+#budget{width:100%;accent-color:var(--accent)}
+.group .notice{font-size:12px}
+.modalContent .detailPanel{margin:0}
+.detailPanel .detailList{max-height:65vh;overflow:auto;padding-right:5px}
+.detailList .spec{min-height:64px}
+.compareTable th{max-width:240px;overflow-wrap:anywhere}
+.compareTable td{overflow-wrap:anywhere;min-width:135px}
+.cardActions button{min-height:42px}
+button:disabled,.fileButton[aria-disabled="true"]{cursor:not-allowed;opacity:.55}
+#datasetMode{margin-bottom:2px}
+.visuallyHidden:focus-visible+label{outline:2px solid var(--accent2);outline-offset:2px}
+@media(max-width:560px){
+  .wrap{width:min(100% - 20px,1500px)}
+  header{padding-top:20px}
+  .hero{gap:14px}
+  .hero h1{font-size:38px}
+  .heroCard{padding:14px}
+  .heroCard strong{font-size:22px}
+  .toolbar{display:grid;grid-template-columns:1fr 1fr}
+  .toolbar .counter,.toolbar .search{grid-column:1/-1}
+  .toolbar select{width:100%;min-width:0}
+  .toolbar button{width:100%;padding:9px}
+  .cards{gap:10px}
+  .card{padding:14px;min-height:0}
+  .specgrid{grid-template-columns:1fr 1fr}
+  .detailList{grid-template-columns:1fr}
+  .compareDock .primary,.compareDock .ghost{flex:1}
+}
