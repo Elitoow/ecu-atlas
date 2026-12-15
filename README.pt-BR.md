@@ -1,6 +1,6 @@
 # ECU Atlas
 
-**PAVI Lab · v0.1.0-experimental**
+**Explorador experimental de dados de ECU · v0.1.0**
 
 Ferramenta interativa para explorar e comparar dados de ECUs automotivas, com importação local de bases, filtros e comparação de especificações técnicas.
 
