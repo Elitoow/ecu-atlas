@@ -32,3 +32,63 @@ button:disabled,.fileButton[aria-disabled="true"]{cursor:not-allowed;opacity:.55
   .detailList{grid-template-columns:1fr}
   .compareDock .primary,.compareDock .ghost{flex:1}
 }
+
+/* Workbench clean theme override */
+:root {
+  --bg: #0c0f14;
+  --surface: #131820;
+  --surface2: #19202a;
+  --border: #26303d;
+  --ink: #eef2f6;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+}
+
+body {
+  background: var(--bg) !important;
+  background-image: none !important;
+  color: var(--ink);
+}
+
+.hero {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+
+.heroCard,
+.filters,
+.card,
+.notice {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+
+.summaryStrip {
+  display: flex !important;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.summaryStrip .stat {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.summaryStrip .stat strong {
+  font-size: 16px !important;
+}

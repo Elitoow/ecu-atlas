@@ -1,5 +1,9 @@
 # ECU Atlas
 
+**Offline automotive ECU schema explorer and CSV/JSON comparison workbench.**
+
+![ECU Atlas Workbench Interface](assets/ecu-atlas-preview.png)
+
 **Experimental ECU data explorer · v0.1.0**
 
 An interactive automotive ECU data explorer and comparison tool with local dataset import, filtering and technical specification comparison.
