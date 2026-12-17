@@ -19,3 +19,10 @@ The 63 public schema field names correspond to labels recovered from the private
 The root `LICENSE` applies MIT to the newly prepared code and the explicitly synthetic demo data in this repository. It does not license any imported user dataset, the private 153-profile master, V1/R3 workbooks, the historical 25-entry shortlist/prices, brochures, proprietary documentation or third-party materials. Imported files retain their own rights and attribution duties. The application grants no rights to their contents.
 
 This is a provenance record, not legal advice or a general rights clearance. Owner authorization is specific to this public application package. The historical base and uncertain materials remain private unless separately cleared.
+
+## Project History
+
+- **Public release:** repository created 2026-12-01.
+- **Lineage:** Original development dates are not verified; the repository creation date is the only verified date.
+- **Last verified push:** 2026-12-16. Status: experimental.
+- **Development and AI assistance:** Most code was generated with AI coding assistants (including Codex, ChatGPT and Claude) under the owner's direction; some parts were written by the owner. Line-by-line authorship is not claimed. Owner's contribution: requirements, technical direction, domain knowledge, testing, quality evaluation, integration and decisions.
