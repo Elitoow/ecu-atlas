@@ -48,6 +48,13 @@ The site supports repository subpaths such as `/ecu-atlas/`. CI runs on pushes a
 
 MIT applies to the newly prepared application code and the explicitly synthetic demonstration data in this repository. It does not apply to user-imported datasets or the private historical database. This is not an official manufacturer catalog, current commercial source, or certified compatibility tool. Authorship and historical source provenance have documented limitations.
 
+## Project History
+
+- **Public release:** repository created 2026-12-01.
+- **Lineage:** Original development dates are not verified; the repository creation date is the only verified date.
+- **Last verified push:** 2026-12-16. Status: experimental.
+- **Development and AI assistance:** Most code was generated with AI coding assistants (including Codex, ChatGPT and Claude) under the owner's direction; some parts were written by the owner. Line-by-line authorship is not claimed. Owner's contribution: requirements, technical direction, domain knowledge, testing, quality evaluation, integration and decisions.
+
 ## Português
 
 Leia [README.pt-BR.md](README.pt-BR.md) para a documentação em português.

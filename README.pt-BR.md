@@ -43,3 +43,10 @@ Os ativos relativos permitem uso em subdiretório, como `/ecu-atlas/`. A CI é e
 ## Situação
 
 MIT aplica-se ao código novo preparado para a aplicação e à demonstração explicitamente sintética deste repositório. Não se aplica a bases importadas pelo usuário nem à base histórica privada. Esta não é uma fonte oficial de fabricantes, catálogo comercial atualizado ou ferramenta certificada de compatibilidade. A autoria e a proveniência das fontes históricas têm limitações documentadas.
+
+## Histórico do projeto
+
+- **Publicação:** repositório criado em 2026-12-01.
+- **Linha de origem:** As datas originais de desenvolvimento não foram verificadas; a data de criação do repositório é a única data verificada.
+- **Último push verificado:** 2026-12-16. Estado: experimental.
+- **Desenvolvimento e uso de IA:** A maior parte do código foi gerada com assistentes de IA (incluindo Codex, ChatGPT e Claude) sob a direção do autor; algumas partes foram escritas pelo autor. Não se reivindica autoria linha a linha. Contribuição do autor: requisitos, direção técnica, conhecimento do domínio, testes, avaliação de qualidade, integração e decisões.
